@@ -1,0 +1,86 @@
+Svale — Offline English & Danish AI Swipe Keyboard
+Copyright 2025-2026 Svale Contributors
+
+This product includes software developed under the Apache License, Version 2.0
+(see LICENSE). Pre-trained model weights, lexicons, and language data distributed
+with Svale or in the accompanying model pack are governed by their respective
+third-party licenses and terms below.
+
+================================================================================
+1. Google Gemma 3 (SvaleLM — gemma3_270m_v3_enda32k_q4q8.svlm)
+================================================================================
+
+Gemma is provided under and subject to the Gemma Terms of Use found at
+ai.google.dev/gemma/terms
+
+Gemma is a trademark of Google LLC.
+
+Use and redistribution of the SvaleLM model weights derived from Gemma 3 270M
+are subject to the Gemma Terms of Use (https://ai.google.dev/gemma/terms) and
+the Gemma Prohibited Use Policy
+(https://ai.google.dev/gemma/prohibited_use_policy).
+
+Modification Notice:
+The SvaleLM binary (`gemma3_270m_v3_enda32k_q4q8.svlm`) distributed in Svale
+release packages is a modified derivative of Google's Gemma 3 270M base model
+(`google/gemma-3-270m`). Modifications made for compact on-device keyboard
+inference include:
+  - Vocabulary pruning from 262,144 tokens to a 32,768-token English/Danish
+    bilingual BPE vocabulary.
+  - Exact-KL quantization-aware fine-tuning (QAT) on conversational English and
+    Danish text for next-word prediction and retrospective clause review.
+  - Quantization and packing into Svale's custom zero-STL Q4_0/Q8_0 binary
+    format (`.svlm`).
+
+================================================================================
+2. FUTO Donated Swipe Dataset & How We Swipe (Gesture Models)
+================================================================================
+
+Svale's neural gesture models (`conformer192_v3.svc2`, `matcher_mini_v3.svm2`,
+`rank.svs2`, `assets/motion.bin`, `assets/recovery.bin`, `assets/faststroke.bin`)
+were trained on public training portions of FUTO's donated swipe dataset
+(https://huggingface.co/datasets/futo-org/swipe.futo.org, MIT License,
+Copyright (c) 2025 FUTO) and How We Swipe (Leiva et al., MobileHCI 2021,
+https://osf.io/sj67f/).
+
+================================================================================
+3. Google BERT & DistilBERT (Compact Context Models)
+================================================================================
+
+`assets/meaning.bin`, `assets/reader.bin`, and `assets/pieces.txt` are adapted
+from Google BERT uncased L-2 H-128 A-2
+(https://huggingface.co/google/bert_uncased_L-2_H-128_A-2) and DistilBERT base
+uncased (https://huggingface.co/distilbert/distilbert-base-uncased), both
+licensed under the Apache License, Version 2.0.
+
+================================================================================
+4. Helsinki-NLP OPUS-MT (Optional Translation Packs)
+================================================================================
+
+Optional offline translation packs use Helsinki-NLP OPUS-MT English <-> Danish
+models, adapted with 8-bit weights under the Apache License, Version 2.0.
+
+================================================================================
+5. wordfreq & Tatoeba (Lexicons & Phrase Statistics)
+================================================================================
+
+The bundled word lists, extended spelling index, phrase statistics, and
+frequency tables (`assets/words.bin`, `assets/extended.bin`, `assets/context.bin`,
+`assets/phrases.bin`, `assets/review.bin`, `assets/spellings.bin`,
+`assets/forms.bin`) contain data adapted from:
+  - wordfreq 3.1.1 by Robyn Speer et al. (https://github.com/rspeer/wordfreq),
+    code under Apache 2.0, data under CC BY-SA 4.0
+    (https://creativecommons.org/licenses/by-sa/4.0/), incorporating SUBTLEX
+    (Marc Brysbaert et al.), OpenSubtitles, Wikipedia, ParaCrawl, Leeds
+    Internet Corpus, and Google Books Ngrams.
+  - The Tatoeba Project (https://tatoeba.org/), licensed under CC BY 2.0 FR
+    (https://creativecommons.org/licenses/by/2.0/fr/) and CC0 where designated.
+
+Full upstream citations and contributor lists are included in assets/credits.txt.
+
+================================================================================
+6. Unicode Emoji 16.0
+================================================================================
+
+`assets/emoji.tsv` contains emoji names and categories derived from Unicode
+Emoji 16.0 under the Unicode License v3 (see assets/emoji-license.txt).

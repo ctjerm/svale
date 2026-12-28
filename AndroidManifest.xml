@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="dk.svale.v2"
+    android:versionCode="315"
+    android:versionName="3.2.1">
+    <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="35"/>
+    <!-- Optional package visibility for zero-permission IPC with the Svale Media companion app.
+         <queries> is not an Android permission; Svale itself requests zero permissions. -->
+    <queries>
+        <package android:name="dk.svale.media"/>
+    </queries>
+    <application
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        android:usesCleartextTraffic="false"
+        android:extractNativeLibs="false"
+        android:label="Svale"
+        android:icon="@drawable/swallow"
+        android:theme="@style/Svale">
+        <activity
+            android:name="dk.svale.ime.Home"
+            android:windowSoftInputMode="adjustResize"
+            android:exported="true"
+            android:launchMode="singleTop">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <provider
+            android:name="dk.svale.ime.StickerProvider"
+            android:authorities="dk.svale.v2.stickers"
+            android:exported="false"
+            android:grantUriPermissions="true"/>
+        <activity android:name="dk.svale.ime.Lab" android:exported="false"/>
+        <activity
+            android:name="dk.svale.ime.Study"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize"/>
+        <service
+            android:name="dk.svale.ime.Keyboard"
+            android:label="Svale"
+            android:exported="true"
+            android:permission="android.permission.BIND_INPUT_METHOD">
+            <intent-filter>
+                <action android:name="android.view.InputMethod"/>
+            </intent-filter>
+            <meta-data android:name="android.view.im" android:resource="@xml/method"/>
+        </service>
+    </application>
+</manifest>

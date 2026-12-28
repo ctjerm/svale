@@ -1,0 +1,29 @@
+<resources>
+    <string name="languages">English · Dansk</string>
+    <style name="Svale" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">#006956</item>
+        <item name="android:statusBarColor">#F1F6F5</item>
+        <item name="android:navigationBarColor">#F1F6F5</item>
+        <item name="android:alertDialogTheme">@style/SvalePrompt</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+    <style name="SvaleNight" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">#82E4C6</item>
+        <item name="android:statusBarColor">#141F24</item>
+        <item name="android:navigationBarColor">#141F24</item>
+        <item name="android:alertDialogTheme">@style/SvaleNightPrompt</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+    <style name="SvalePrompt" parent="android:style/Theme.Material.Light.Dialog.Alert">
+        <item name="android:colorAccent">#006956</item>
+        <item name="android:colorBackground">#FFFFFF</item>
+        <item name="android:windowBackground">@drawable/prompt</item>
+    </style>
+    <style name="SvaleNightPrompt" parent="android:style/Theme.Material.Dialog.Alert">
+        <item name="android:colorAccent">#82E4C6</item>
+        <item name="android:colorBackground">#202F36</item>
+        <item name="android:windowBackground">@drawable/prompt</item>
+    </style>
+</resources>

@@ -1,0 +1,53 @@
+# Build & staging outputs
+build/
+out/
+dist/
+models/
+native/out/
+
+# Compiled binaries & APKs
+*.apk
+*.aab
+*.dex
+*.class
+*.jar
+*.so
+*.dll
+*.dylib
+*.o
+*.obj
+*.lib
+*.exp
+
+# Signing keys & secrets (never commit)
+*.p12
+*.jks
+*.keystore
+*.password
+*.pem
+*.key
+.env
+.env.*
+
+# Large external model weights (hosted in GitHub Releases)
+*.svlm
+*.svc1
+*.svc2
+*.svm1
+*.svm2
+*.svs2
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.npz
+
+# Python & OS clutter
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
