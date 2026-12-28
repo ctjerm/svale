@@ -1,6 +1,6 @@
 # Svale
 
-**Svale** is an offline, zero-permission Android swipe keyboard (API 29+, Android 10–16) powered by on-device **Conformer + Gemma 3 Transformers** for fast English and Danish word and sentence autocorrection.
+**Svale** is an offline, zero-permission Android swipe keyboard (Android 10–16 / API 29+, 64-bit ARMv8.2+ `dotprod` or `x86_64`) powered by on-device **Conformer + Gemma 3 Transformers** for English and Danish word and sentence autocorrection.
 
 All gesture recognition, language modeling, next-word prediction, and retrospective sentence correction run 100% locally on your device using custom zero-STL C++17 SIMD kernels (ARM64 NEON + dotprod and x86_64).
 
@@ -41,6 +41,43 @@ PathWordMatcher-Mini     SvaleLM (Gemma 3 270M,          V2Personal &
               ▼
    Retrospective Lookahead & Clause Review (Confidence-Gated + Undo)
 ```
+
+## Benchmarks
+
+### Swipe Accuracy (Svale V3)
+
+Case-insensitive offline replays on held-out public human datasets (full sentences, including single-letter words). Edit thresholds were calibrated on separate splits to keep **regressions** (a correct word overwritten with a wrong one) under ~0.1% of swipes.
+
+| Dataset (Human Swipes) | First-Pass → 1-Word Lookahead (Exact) | No Apostrophes | Top-3 *(Exact / No Apostrophes)* | Regressions *(Exact)* |
+| --- | ---: | ---: | ---: | ---: |
+| **FUTO Swipe** *(16,451 validation)* | 94.92% → **95.47%** | 95.48% → **95.95%** | **97.53%** / 97.96% | **0.02%** *(3)* |
+| **How We Swipe emails** *(10,242; 13% missing initial touch)* | 82.95% → **83.66%** | 85.12% → **85.93%** | **87.60%** / 89.28% | **0.09%** *(9)* |
+
+- **49,966-swipe FUTO test split:** The prior English-only Conformer + Gemma 3 checkpoint scored **95.30%** exact / **95.75%** ignoring apostrophes after 1-word lookahead (**0.03%** regressions); V3 rerun is pending.
+- **Multi-word clause review (ships in V3):** On the first 500 email sentences (2,339 swipes), 1-word lookahead (`+20` words) plus clause review (`+11` words) lifted accuracy `86.06% →` **87.39%** (no apostrophes) with **0** regressions.
+- **Next-word prediction:** **20.8% Top-1 / 32.6% Top-3** on 40,289 FUTO test words excluding sentence openers (prior 24k-vocab English Gemma 3 Q4/Q8 vs. 15.8% / 25.4% earlier compact GRU).
+- **Danish (11-column layout adding `æ / ø / å`):** No public human Danish swipe dataset exists yet. Synthetic 11-column OpenSubtitles paths with human speed profiles (3,518 words) reach 99.4% exact (99.75% on 399 `æ/ø/å` words, 1 regression overall), though synthetic paths are easier than real thumbs. Warping 10,000 English swipes onto the 11-column grid keeps raw gesture decoding within 0.7 pp of 10-column English (86.0% vs. 86.7%).
+
+### Other Keyboards
+
+Direct Android ARM64 head-to-head tests for **Svale V3** against FUTO Keyboard and Gboard are pending.
+
+- **Pre-Transformer Svale vs. FUTO Keyboard 0.1.30:** On an Android 16 emulator replaying 1,015 identical swipes (509 FUTO + 506 email words, exact match, lookahead on), Svale scored **87.78%** (891) vs. FUTO's **86.31%** (876) — 32 Svale-only wins vs. 17 FUTO-only (paired 95% CI `0.00` to `+2.91 pp`).
+- **External reference (different subset & single-pass protocol, not directly comparable):** On 20,000 multi-letter `swipe.futo.org` swipes, [arXiv:2606.25247](https://arxiv.org/abs/2606.25247) reports **92.62%** (FUTO), **89.18%** (iOS), and **88.95%** (Gboard).
+
+### Model Footprint & Speed
+
+One bilingual V3 stack handles English and Danish in zero-STL C++17 (`libc` + `libm`), 16 KB ELF aligned for Android 15/16 (`ARMv8.2+ dotprod` or `x86_64`) with zero-copy `mmap`. Desktop timings use an Intel i7-13700KF (AVX2: 4 threads for Gemma 3, 1 thread for others); ARM64 phone timings are pending.
+
+| Component | Weights | ARM64 `.so` | Desktop CPU (AVX2) |
+| --- | ---: | ---: | ---: |
+| **Conformer-192** *(26 Latin + `æ/ø/å` encoder)* | 4.87 MiB (FP16) | 26.3 KiB | `4.7 / 5.5 ms` *(med / p95)* |
+| **PathWordMatcher-Mini** *(path-to-word scorer, ≤ 16 candidates)* | 1.08 MiB (FP16) | 33.3 KiB | `2.4 / 3.1 ms` *(med / p95)* |
+| **SvaleLM — Gemma 3 270M** *(vocab pruned 262k → 32k, ~121M params, Q4/Q8)* | 76.03 MiB | 46.2 KiB | `< 0.01 ms` lookup · `3.4 ms` step · `15.3 ms` lookahead *(med)* |
+| **SetRanker** *(candidate fusion)* | 2.07 MiB | Pure Java | `0.9 ms` *(med)* |
+| **Total** | **84.05 MiB** *(119.1 MiB APK, plus ~35 MiB lexicons)* | **105.8 KiB** | **~8.0 ms** foreground *(excl. lexicon/JNI)* |
+
+*Foreground (~8.0 ms median): Conformer + Matcher + cached lookup + SetRanker. Async: 3.4 ms prefix step between swipes; 15.3 ms 8-branch 1-word lookahead (and multi-word clause review) run in the background.*
 
 ## Installing from Releases
 
